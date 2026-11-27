@@ -115,7 +115,7 @@ const UserAuthButton = () => {
                 <button className='btn btn-ghost font-hind'>সাইন ইন</button>
             </Link>
             <Link href="/Sign-up">
-                <button className='btn font-hind bg-green-700 text-white'>সাইন ইন</button>
+                <button className='btn font-hind bg-green-700 text-white'>সাইন আপ</button>
             </Link>
         </div>
     );

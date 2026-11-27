@@ -12,6 +12,12 @@ const client = new MongoClient(mongoUrl);
 const db = client.db("test");
 
 export const auth = betterAuth({
+
+  trustedOrigins: [
+    "http://localhost:3000",
+    "https://bazar-dor-sand-one.vercel.app",
+  ],
+
   emailAndPassword: {
     enabled: true,
     autoSignIn: false
