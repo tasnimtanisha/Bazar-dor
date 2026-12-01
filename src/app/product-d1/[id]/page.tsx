@@ -13,14 +13,13 @@ const ProductDetailCategoryPage = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [sortType, setSortType] = useState<string>("default");
 
-    // API theke data fetch kora (Client side e useEffect diye)
     useEffect(() => {
         if (!id) return;
 
         fetch(`https://openapi.programming-hero.com/api/bazardor/products?category=${id}`)
             .then((res) => res.json())
             .then((jsonResponse) => {
-                setData(jsonResponse || []);
+                setData(Array.isArray(jsonResponse) ? jsonResponse : []);
                 setLoading(false);
             })
             .catch((err) => {
@@ -29,7 +28,6 @@ const ProductDetailCategoryPage = () => {
             });
     }, [id]);
 
-    // English number ke Bangla number e rupantor korar function
     const englishToBanglaNumber = (number: string | number): string => {
         const engToBng: Record<string, string> = {
             '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪',
@@ -39,14 +37,13 @@ const ProductDetailCategoryPage = () => {
         return String(number).split('').map(char => engToBng[char] || char).join('');
     };
 
-    // Sorting logic
     const sortedProducts = [...data].sort((a, b) => {
         if (sortType === "price-increase") {
             return Number(a.today) - Number(b.today);
         } else if (sortType === "price-decrease") {
             return Number(b.today) - Number(a.today);
         }
-        return 0; // default
+        return 0;
     });
 
     const totalCount = sortedProducts.length;
@@ -57,7 +54,6 @@ const ProductDetailCategoryPage = () => {
 
     return (
         <div className='px-20 py-8 bg-gray-50 min-h-screen'>
-            {/* Top Category Banner */}
             {sortedProducts.length > 0 && (
                 <div className='bg-white border border-gray-200 rounded-2xl p-6 mb-6 shadow-sm'>
                     <div className='flex items-center gap-4'>
@@ -72,7 +68,6 @@ const ProductDetailCategoryPage = () => {
                 </div>
             )}
 
-            {/* Filter / Sort Bar */}
             <div className='bg-white border border-gray-200 rounded-xl px-6 py-4 mb-6 flex justify-end items-center shadow-sm'>
                 <div className='flex items-center gap-2'>
                     <span className='font-hind text-sm text-gray-500'>সাজান</span>
@@ -92,7 +87,6 @@ const ProductDetailCategoryPage = () => {
                 মোট {englishToBanglaNumber(totalCount)}টি পণ্য দেখানো হচ্ছে
             </p>
 
-            {/* Products Grid */}
             <div className='grid grid-cols-3 gap-4'>
                 {sortedProducts.map((product) => {
                     const isUp = Number(product.change.pct) >= 0;

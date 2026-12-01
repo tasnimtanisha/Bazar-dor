@@ -1,5 +1,4 @@
 import MarqueeText from "react-marquee-text"
-// import "react-marquee-text/dist/index.css"
 import React from 'react';
 import { IoTriangleSharp } from "react-icons/io5";
 
@@ -20,7 +19,7 @@ export interface CommodityItem {
 const Marquee = async () => {
     const res = await fetch("https://api.api-store.workers.dev/api/bazardor/products");
     const jsonResponse = await res.json();
-    const data: CommodityItem[] = jsonResponse || [];
+    const data: CommodityItem[] = Array.isArray(jsonResponse) ? jsonResponse : [];
 
     return (
         <div className="flex gap-6 w-full border-t border-b overflow-hidden border-gray-200 py-2">

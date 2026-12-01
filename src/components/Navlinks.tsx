@@ -9,7 +9,8 @@ interface Navs {
 }
 const Navlinks = async() => {
     const res = await fetch('https://openapi.programming-hero.com/api/bazardor/categories');
-    const data: Navs[] = await res.json();
+    const jsonResponse = await res.json();
+    const data: Navs[] = Array.isArray(jsonResponse) ? jsonResponse : [];
     
     return (
         <div className='space-x-4 text-lg border-t border-b border-gray-200'>

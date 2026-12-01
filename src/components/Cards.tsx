@@ -6,7 +6,7 @@ import { CommodityItem } from './Type';
 const Cards = async () => {
     const res = await fetch("https://api.api-store.workers.dev/api/bazardor/products");
     const jsonResponse = await res.json();
-    const data: CommodityItem[] = jsonResponse || [];
+    const data: CommodityItem[] = Array.isArray(jsonResponse) ? jsonResponse : [];
 
     const englishToBanglaNumber = (number: string | number): string => {
         const engToBng: Record<string, string> = {
@@ -18,8 +18,8 @@ const Cards = async () => {
         return String(number).split('').map(char => engToBng[char] || char).join('');
     }
 
-    const updata: CommodityItem[] = jsonResponse.filter((product: CommodityItem) => product.change.dir === "up") || [];
-    const dpdata: CommodityItem[] = jsonResponse.filter((product: CommodityItem) => product.change.dir === "down") || [];
+    const updata: CommodityItem[] = data.filter((product: CommodityItem) => product.change.dir === "up");
+    const dpdata: CommodityItem[] = data.filter((product: CommodityItem) => product.change.dir === "down");
     
 
     return (
